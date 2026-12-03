@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bohlaletsinana-png.github.io/us-engine/sitemap.xml
