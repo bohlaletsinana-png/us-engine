@@ -1,0 +1,33 @@
+name: Quant Auto-Compiler
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'quant_master.py'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Run Quant Compiler
+        run: python quant_master.py
+
+      - name: Commit and push generated pages
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m "Auto-compiled 30 US Quant nodes" || exit 0
+          git push
