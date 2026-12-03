@@ -1,6 +1,5 @@
 import os
 
-# The Quant Matrix: 30 Major US Metropolitan Financial Hubs
 target_cities = [
     {"city": "Houston", "state": "TX", "region": "Harris County", "code": "houston"},
     {"city": "Chicago", "state": "IL", "region": "Cook County", "code": "chicago"},
